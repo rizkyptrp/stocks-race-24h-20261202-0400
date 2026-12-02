@@ -19,12 +19,16 @@ This bot instead:
   Thresholds are scaled per asset because the four assets move very
   differently (NVDAX 60-min sd ~0.82% vs SPYX ~0.12%): one threshold for all
   would either never fire on the quiet assets or churn on the loud one.
-Backtested on the kit's frozen 24h dev window (offline replay with the same
-fee/slippage/impact model): net PnL +$7.93 on $1,000, 28 trades, max
-drawdown 0.7% -- vs buy-and-hold +$1.96 with 4 trades (fails the guardrail)
-and EMA-cross -$66.91 with 175 trades. Every strategy family tested
-(dip-bounce, EMA-cross, momentum rebalance, breakout, RSI) is reported in
-the build report; this one won on net PnL with a comfortable trade count.
+Backtested on the kit's frozen 24h dev window: the kit's own grade-local
+(process driver, Python 3.13) scores net PnL +$5.64 on $1,000, 26 trades,
+max drawdown 0.65%, 0 rejected orders, win rate 1.0 -- vs buy-and-hold
++$1.96 with 4 trades (fails the guardrail) and EMA-cross -$66.91 with 175
+trades (offline replay). Every strategy family tested (dip-bounce,
+EMA-cross, momentum rebalance, breakout, RSI) is reported in the build
+report; this one won on net PnL with a comfortable trade count. The
+offline replay of the same code scores +$7.60 / 29 trades; the gap is the
+grader's exact integer fill arithmetic vs the replay's float approximation,
+and the grade-local figure is the authoritative one.
 
 Deterministic: pure functions of the bars seen so far. No wall clock, no
 network, no environment reads, no randomness. Every float is IEEE-754
